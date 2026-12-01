@@ -2,11 +2,10 @@
   box-sizing: border-box;
 }
 
-html, body {
-  margin: 0;
-  padding-left: 10%;
-  padding-right: 10%;
-  width: 100%;
+body {
+    overflow-x: hidden;
+    max-width: 1920px;
+    margin: 0 auto;
 }
 
 html {
@@ -70,6 +69,7 @@ ul {
     padding-bottom: 0.5rem;
     padding-left: 1rem;
     padding-right: 1rem;
+    transition: background-color 0.2s ease;
 }
 
 .nav-option-bar a:hover {
@@ -93,12 +93,45 @@ ul {
     text-decoration: none;
 }
 
-.social-icons img {
-    filter: brightness(0%) saturate(100%) invert(87%) sepia(25%) saturate(269%) hue-rotate(345deg) brightness(100%) contrast(103%);
+.social-block {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
 }
 
-.social-icons img:hover {
-    filter: invert(100%)
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.social-link svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-media-hitbox {
+    fill: #FFF9D9;
+}
+
+.social-media-hitbox:hover {
+    fill: white;
+}
+
+.disclaimer-text {
+    color: white;
 }
 
 #uh-logo {

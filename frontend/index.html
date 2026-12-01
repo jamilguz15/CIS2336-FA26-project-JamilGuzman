@@ -6,6 +6,7 @@
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Student Center</title>
+   <link rel="icon" type="image/png" href="assets/RS1041_UH_Interlocking_RGB-02.png">
    <link rel="stylesheet" href="style.css">
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,16 +54,33 @@
          <div class="container">
             <div class="social-block">
                <!--WILL REWORK ICONS FOR BETTER HITBOXES IYKYK-->
-               <ul class="social-icons">
-                  <li><a aria-label="Facebook" href="https://www.facebook.com/UniversityOfHouston/" target="_blank"><img src="assets/facebook.svg"></a></li>
-                  <li><a aria-label="Instagram" href="https://instagram.com/universityofhouston" target="_blank"><img src="assets/instagram-circle.svg"></a></li>
+               <!--Facebook-->
+               <a class="social-link" aria-label="Facebook" href="https://www.facebook.com/UniversityOfHouston/" target="_blank">
+                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                     <circle class="social-media-hitbox" r="32" cx="32" cy="32"/>
+                     <path class="social-icon" fill="#C8102E" transform="translate(32 32) scale(1.9) translate(-12 -12)" d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95"/>
+                  </svg>
+               </a>
+               <!--Instagram-->
+               <a class="social-link" aria-label="Instagram" href="https://instagram.com/universityofhouston" target="_blank">
+                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                     <circle class="social-media-hitbox" r="32" cx="32" cy="32"/>
+                     <path class="social-icon" fill="#C8102E" transform="translate(32 32) scale(1.9) translate(-12 -12)" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3"/>
+                  </svg>
+               </a>
+               <!--LinkedIn-->
+               <!--Threads-->
+               <!--Bluesky-->
+               <!--Twitter-->
+               <!--Youtube-->
+               <ul>
                   <li><a aria-label="LinkedIn" href="https://www.linkedin.com/company/university-of-houston" target="_blank"><img src="assets/linkedin-circle.svg"></a></li>
                   <li><a aria-label="Threads" href="https://www.threads.com/@universityofhouston" target="_blank"><img src="assets/threads-circle.svg"></a></li>
                   <li><a aria-label="Twitter" href="https://x.com/UHouston" target="_blank"><img src="assets/twitter-alt-circle.svg"></a></li>
                   <li><a aria-label="YouTube" href="https://www.youtube.com/@UniversityOfHouston" target="_blank"><img src="assets/youtube-circle.svg"></a></li>
                </ul>
             </div>
-            <p>This is not a real University of Houston webpage.</p>
+            <p class="disclaimer-text">This is not a real University of Houston webpage.</p>
          </div>
       </nav>
    </footer>
