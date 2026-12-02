@@ -17,9 +17,9 @@ const pages = [
         url: "roombooking.html"
     },
     {
-        name: "reference",
+        name: "Reference",
         url: "reference.html"
-    }
+    },
 ];
 
 const navigation_container = document.getElementById("pages");
@@ -87,4 +87,19 @@ socials.forEach((social) => {
     link.innerHTML = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle class="social-media-hitbox" r="32" cx="32" cy="32"/> <path class="social-icon" fill="#C8102E" transform="translate(32 32) scale(1.9) translate(-12 -12)" d="${social.svgPath}"/></svg>`;
 
     container.appendChild(link);
+});
+
+//DYNAMICALLY CREATE QUESTIONS FOR FAQ
+const questions = [
+    {
+        question: "Who do I contact about building issues or booking problems?",
+        answer: "PLACEHOLDER"
+    }
+];
+
+const question_container = document.getElementById("questions")
+questions.forEach((item) => {
+    const q = document.createElement("details");
+    q.innerHTML = `<summary>${item.question}</summary><p>${item.answer}`
+    question_container.appendChild(q);
 });
