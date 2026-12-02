@@ -18,7 +18,6 @@ main {
 
 h1 {
     font-family: "League Gothic", sans-serif;
-    font-size: 6.5rem;
     font-weight: 500;
     text-wrap: balance;
     margin: 0;
@@ -26,7 +25,6 @@ h1 {
 
 h2 {
     font-family: "Source Sans 3", sans-serif;
-    font-size: 2.5rem;
     font-weight: 300;
     text-wrap: balance;
     margin: 0;
@@ -51,6 +49,7 @@ ul {
     background-repeat: no-repeat;
     background-size: cover;
     height: 32em;
+    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
 }
 
 .hero-container h1 {
@@ -58,12 +57,35 @@ ul {
 }
 
 .hero-container h2 {
-    color: white;
+    color:white;
 }
+
+@media screen and (min-width: 720px) {
+    .hero-container h1 {
+        font-size: 6.5rem;
+    }
+
+    .hero-container h2 {
+        font-size: 2.5rem;
+    }
+}
+
+@media screen and (max-width: 720px) {
+    .hero-container h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero-container h2 {
+        font-size: 1.5rem;
+    }
+}
+
 
 .header-container {
     background-color: #C8102E;
-    padding: 20px;
+    padding-block: 1.25rem;
+    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
+    margin: auto;
 }
 
 .footer-container {
@@ -72,27 +94,34 @@ ul {
 
 .secondary-container {
     background-color: #960C22;
-    padding-right: 2.5rem;
-    padding-left: 2.5rem;
+    padding-block: 20px;
+    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
     margin: 0;
+}
+
+.navigation-bar-container {
+    background-color: #960C22;
+    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
+    margin: 0;
+}
+
+.developer-container {
+    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
 }
 
 .navigation-bar {
     background-color: #960C22;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+    padding-block: 12px;
 }
 
 .nav-option-bar {
     display: flex;
-    gap: 16px;
+    gap: 64px;
+    padding-left: 0;
+    margin: 0;
 }
 
 .nav-option-bar a {
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
     transition: background-color 0.2s ease;
 }
 
@@ -103,7 +132,7 @@ ul {
 .nav-option {
     color: #FFF9D9;
     font-family: "Source Sans 3", sans-serif;
-    font-optical-sizing: auto;
+    font-size: 1.15em;
     font-weight: 800;
     text-decoration: none;
 }
@@ -120,8 +149,9 @@ ul {
 .social-block {
     display: flex;
     gap: 16px;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-end;
+    padding-block: 20px;
+    padding-right: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
 }
 
 .social-link {
