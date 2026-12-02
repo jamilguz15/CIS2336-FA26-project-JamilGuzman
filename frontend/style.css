@@ -1,5 +1,5 @@
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
@@ -53,11 +53,11 @@ ul {
 }
 
 .hero-container h1 {
-    color:white;
+    color: white;
 }
 
 .hero-container h2 {
-    color:white;
+    color: white;
 }
 
 @media screen and (min-width: 720px) {
@@ -94,7 +94,7 @@ ul {
 
 .secondary-container {
     background-color: #960C22;
-    padding-block: 20px;
+    padding-block: 10px;
     padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
     margin: 0;
 }
@@ -155,25 +155,25 @@ ul {
 }
 
 .social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-  line-height: 0;
-  flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    line-height: 0;
+    flex-shrink: 0;
 }
 
 .social-link svg {
-  display: block;
-  width: 64px;
-  height: 64px;
-  max-width: none;
-  margin: 0;
-  padding: 0;
+    display: block;
+    width: 64px;
+    height: 64px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
 }
 
 .social-media-hitbox {
@@ -190,7 +190,7 @@ ul {
 }
 
 #uh-logo {
-    width: 240px;
+    width: 300px;
 }
 
 #sugar-land-student-center {

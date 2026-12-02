@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book A Room</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-    <script src="script.js" defer></script>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Book A Room</title>
+   <link rel="stylesheet" href="style.css">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap"
+      rel="stylesheet">
+   <script src="script.js" defer></script>
 </head>
+
 <body>
-    <header>
+   <header>
       <div class="header-container">
          <a href="https://www.uh.edu/">
             <!--Logo was downloaded from official student center website-->
-            <img id="uh-logo"src="assets/uh-secondary.svg" alt="University of Houston">
+            <img id="uh-logo" src="assets/uh-secondary.svg" alt="University of Houston">
          </a>
       </div>
       <div class="secondary-container">
@@ -24,12 +27,7 @@
       </div>
       <nav class="navigation-bar">
          <div class="navigation-bar-container">
-            <ul class="nav-option-bar">
-               <li><a class="nav-option" href="index.html">Home</a></li>
-               <li><a class="nav-option" href="FAQ.html">FAQ</a></li>
-               <li><a class="nav-option" href="roombooking.html">Book A Room</a></li>
-               <li><a class="nav-option" href="reference.html">Reference</a></li>
-            </ul>
+            <ul id="pages" class="nav-option-bar"></ul>
          </div>
       </nav>
    </header>
@@ -37,21 +35,21 @@
       <h1>BOOK A ROOM</h1>
       <section>
          <label>Full Name</label>
-         <input type="text" required/>
+         <input type="text" required />
 
          <label>UH Email</label>
-         <input type="text" required/>
+         <input type="text" required />
 
          <label>Date</label>
-         <input type="date" required/>
+         <input type="date" required />
 
          <label>Time Slot</label>
-         <input type="text" required/>
+         <input type="text" required />
 
          <label>Party Size</label>
-         <input type="text" required/>
+         <input type="text" required />
 
-         <input type="button" value="Submit"/>
+         <input type="button" value="Submit" />
       </section>
    </main>
    <footer>
@@ -66,4 +64,5 @@
       </div>
    </footer>
 </body>
+
 </html>

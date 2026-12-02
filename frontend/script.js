@@ -1,5 +1,36 @@
+//ENSURE JAVASCRIPT IS WORKING - MIGHT REMOVE LATER
 console.log("HELLO WORLD.");
 
+
+//DYNAMICALLY CREATE NAVIGATION LINKS
+const pages = [
+    {
+        name: "Home",
+        url: "index.html",
+    },
+    {
+        name: "FAQ",
+        url: "FAQ.html",
+    },
+    {
+        name: "Book A Room",
+        url: "roombooking.html"
+    },
+    {
+        name: "reference",
+        url: "reference.html"
+    }
+];
+
+const navigation_container = document.getElementById("pages");
+pages.forEach((page) => {
+    const link = document.createElement("li");
+    link.innerHTML = `<a class="nav-option" href="${page.url}">${page.name}</a>`
+    navigation_container.appendChild(link);
+});
+
+
+//DYNAMICALLY CREATE SOCIAL MEDIA ICONS
 const socials = [
     {
         name: "Facebook",
