@@ -4,7 +4,8 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>FAQ</title>
+   <title>FAQ | Student Center</title>
+   <link rel="icon" type="image/png" href="assets/RS1041_UH_Interlocking_RGB-02.png">
    <link rel="stylesheet" href="style.css">
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,10 +33,15 @@
       </nav>
    </header>
    <main>
-      <h1>FREQUENTLY ASKED QUESTIONS</h1>
-      <section>
-         <div id="questions"></div>
-      </section>
+      <div class="faq-container">
+         <h1>FREQUENTLY ASKED QUESTIONS</h1>
+         <div class="questions" id="questions"></div>
+         <div class="controls">
+            <button id="expand-all" type="button">Expand All</button>
+            <button id="collapse-all" type="button">Collapse All</button>
+         </div>
+      </div>
+
    </main>
    <footer>
       <nav class="footer">

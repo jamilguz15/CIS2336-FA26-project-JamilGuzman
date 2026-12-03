@@ -49,7 +49,7 @@ ul {
     background-repeat: no-repeat;
     background-size: cover;
     height: 32em;
-    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
+    padding-left: clamp(2em, calc(-10.435em + 18.696vw), 12em);
 }
 
 .hero-container h1 {
@@ -84,7 +84,7 @@ ul {
 .header-container {
     background-color: #C8102E;
     padding-block: 1.25rem;
-    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
+    padding-left: clamp(2em, calc(-10.435em + 18.696vw), 12em);
     margin: auto;
 }
 
@@ -95,18 +95,18 @@ ul {
 .secondary-container {
     background-color: #960C22;
     padding-block: 10px;
-    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
+    padding-left: clamp(2em, calc(-10.435em + 18.696vw), 12em);
     margin: 0;
 }
 
 .navigation-bar-container {
     background-color: #960C22;
-    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
+    padding-left: clamp(2em, calc(-10.435em + 18.696vw), 12em);
     margin: 0;
 }
 
 .developer-container {
-    padding-left: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
+    padding-left: clamp(2em, calc(-10.435em + 18.696vw), 12em);
 }
 
 .navigation-bar {
@@ -151,7 +151,7 @@ ul {
     gap: 16px;
     justify-content: flex-end;
     padding-block: 20px;
-    padding-right: clamp(1.25em, calc(-10.435em + 18.696vw), 12em);
+    padding-right: clamp(2em, calc(-10.435em + 18.696vw), 12em);
 }
 
 .social-link {
@@ -187,6 +187,42 @@ ul {
 
 .disclaimer-text {
     color: white;
+}
+
+.faq-container {
+    padding-left: clamp(2em, calc(-10.435em + 18.696vw), 12em);
+}
+
+.roombooking-container {
+    padding-left: clamp(2em, calc(-10.435em + 18.696vw), 12em);
+}
+
+.features-container {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    padding-block: 80px;
+    padding-left: clamp(2em, calc(-10.435em + 18.696vw), 12em);
+    padding-right: clamp(2em, calc(-10.435em + 18.696vw), 12em);
+}
+
+.feature-block {
+    display: flex;
+    gap: 50px;
+}
+
+.features-text {
+    font-weight: 300;
+    font-size: 2.5em;
+}
+
+#feature-block-reverse {
+    flex-direction: row-reverse;
+}
+
+.features-image {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    width: 800px;
 }
 
 #uh-logo {

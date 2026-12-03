@@ -92,9 +92,30 @@ socials.forEach((social) => {
 //DYNAMICALLY CREATE QUESTIONS FOR FAQ
 const questions = [
     {
-        question: "Who do I contact about building issues or booking problems?",
+        question: "Is the Student Center open to the public, or only to students, faculty, and staff?",
+        answer: "PLACEHOLDER"
+    },
+    {
+        question: "What are the available dining options?",
+        answer: "PLACEHOLDER"
+    },
+    {
+        question: "Are there quiet study areas, and do I need to reserve them?",
+        answer: "PLACEHOLDER"
+    },
+    {
+        question: "Is there a game room, recreation area, or wellness space?",
+        answer: "PLACEHOLDER"
+    },
+    {
+        question: "Who do I contact in an emergency or to report a concern?",
+        answer: "PLACEHOLDER"
+    },
+    {
+        question: "Who do I contact with questions about the Student Center?",
         answer: "PLACEHOLDER"
     }
+
 ];
 
 const question_container = document.getElementById("questions")
@@ -102,4 +123,23 @@ questions.forEach((item) => {
     const q = document.createElement("details");
     q.innerHTML = `<summary>${item.question}</summary><p>${item.answer}`
     question_container.appendChild(q);
+});
+
+//EXPAND AND COLLAPSE BUTTON FUNCTIONALITY
+const expandAll = document.getElementById("expand-all");
+const collapseAll = document.getElementById("collapse-all");
+const allQuestions = document.querySelectorAll(".questions details");
+
+expandAll.addEventListener('click', () =>{
+    allQuestions.forEach((item) => {
+        item.open = true;
+    });
+    console.log("ALL ITEMS OPENED");
+});
+
+collapseAll.addEventListener('click', () =>{
+    allQuestions.forEach((item) => {
+        item.open = false;
+    });
+    console.log("ALL ITEMS CLOSED");
 });
