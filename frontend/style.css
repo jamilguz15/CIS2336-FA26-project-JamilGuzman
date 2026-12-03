@@ -190,7 +190,52 @@ ul {
 }
 
 .faq-container {
+    padding-block: 3em;
     padding-left: clamp(2em, calc(-10.435em + 18.696vw), 12em);
+    padding-right: clamp(2em, calc(-10.435em + 18.696vw), 12em);
+}
+
+.faq-container h1 {
+    font-size: 5em;
+}
+
+details {
+    padding: 20px;
+    margin-block: 20px;
+    border: solid;
+    border-width: 0px;
+    border-radius: 12px;
+    background-color: #eeeeee;
+    transition: background-color 0.3s ease;
+}
+
+details:hover {
+    background-color: #dddddd;
+}
+
+summary {
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 300;
+    font-size: 2em;
+}
+
+.faq-button {
+    width: 200px;
+    padding: 20px;
+    border-width: 0;
+    border-radius: 12px;
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 300;
+    font-size: 2em;
+}
+
+#expand-all {
+    background-color: #e23e3e;
+    color: white;
+}
+
+#expand-all:hover {
+    background-color: #ad2e2e;
 }
 
 .roombooking-container {
