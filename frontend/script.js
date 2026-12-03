@@ -93,27 +93,27 @@ socials.forEach((social) => {
 const questions = [
     {
         question: "Is the Student Center open to the public, or only to students, faculty, and staff?",
-        answer: "PLACEHOLDER"
+        answer: "Yes, everyone is welcome at the Sugar Land Student Center."
     },
     {
         question: "What are the available dining options?",
-        answer: "PLACEHOLDER"
+        answer: "The Sugar Land Student Center features a wide varitey of dining options such as Pizza Hut or Chickfila."
     },
     {
         question: "Are there quiet study areas, and do I need to reserve them?",
-        answer: "PLACEHOLDER"
+        answer: "There are options for single and group study rooms that need to be reserved in advanced. Visit the Room booking page for more information."
     },
     {
         question: "Is there a game room, recreation area, or wellness space?",
-        answer: "PLACEHOLDER"
+        answer: "We plan on having the game room ready for all students by Fall 2028."
     },
     {
         question: "Who do I contact in an emergency or to report a concern?",
-        answer: "PLACEHOLDER"
+        answer: "In the case of an emergency or to report a concern, Contact 713-123-4567 or send an email to name@example.com"
     },
     {
         question: "Who do I contact with questions about the Student Center?",
-        answer: "PLACEHOLDER"
+        answer: "You can visit our front desk where our lovely staff can help with all of your needs, or send us an email at slss@example.com"
     }
 
 ];
