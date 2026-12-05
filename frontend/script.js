@@ -130,14 +130,14 @@ const expandAll = document.getElementById("expand-all");
 const collapseAll = document.getElementById("collapse-all");
 const allQuestions = document.querySelectorAll(".questions details");
 
-expandAll.addEventListener('click', () =>{
+expandAll.addEventListener('click', () => {
     allQuestions.forEach((item) => {
         item.open = true;
     });
     console.log("ALL ITEMS OPENED");
 });
 
-collapseAll.addEventListener('click', () =>{
+collapseAll.addEventListener('click', () => {
     allQuestions.forEach((item) => {
         item.open = false;
     });
@@ -146,3 +146,17 @@ collapseAll.addEventListener('click', () =>{
 
 
 //HANDLE ROOM BOOKING LOGIC
+const email = document.getElementById("email");
+
+email.addEventListener("input", (event) => {
+    if (email.validity.typeMismatch) {
+        email.setCustomValidity("Please enter a valid UH email address");
+    } else {
+        email.setCustomValidity("");
+    }
+});
+
+const form = document.querySelector("form");
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+});

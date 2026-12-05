@@ -35,32 +35,32 @@
    <main>
       <div class="roombooking-container">
          <h1>BOOK A ROOM</h1>
-         <form class="roombooking-form">
+         <form id="roombooking-form" class="roombooking-form">
             <div class="roombooking-group">
                <label for="fullName">Full Name</label>
-               <input type="text" required />
+               <input class="formField"id="fullName" type="text" required />
                <span class="field-error" id="fullName-error"></span>
 
                <label for="studentID">Student ID</label>
-               <input type="text" inputmode="numeric" pattern="\d{7}" maxlength="7" required />
+               <input class="formField" id="studentID" type="text" inputmode="numeric" pattern="\d{7}" maxlength="7" required />
                <span class="field-error" id="studentID-error"></span>
 
                <label for="email">UH Email</label>
-               <input type="email" required />
+               <input class="formField" id="email" type="email" required />
                <span class="field-error" id="email-error"></span>
 
                <label for="date">Date</label>
-               <input type="date" required />
+               <input class="formField" id="date" type="date" required />
                <span class="field-error" id="date-error"></span>
 
                <label for="timeSlot">Time Slot</label>
-               <select id="timeSlot" required disabled>
+               <select class="formField" id="timeSlot" name="timeSlot" required disabled>
                   <option value="">Select a time slot</option>
                </select>
                <span class="field-error" id="timeSlot-error"></span>
 
                <label for="partySize">Party Size</label>
-               <input id="partySize" type="number" min="1" required />
+               <input class="formField" id="partySize" type="number" min="1" required />
                <span class="field-error" id="partySize-error"></span>
 
                <input class="submit-button" id="submit-button" type="submit" value="Submit"/>

@@ -322,6 +322,12 @@ summary {
     border-radius: 14px;
 }
 
+
+.roombooking-group input:invalid,
+.roombooking-group select:invalid {
+    background-color: #ffbdbd;
+}
+
 .submit-button {
     width: 200px;
     padding: 20px;
