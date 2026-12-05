@@ -39,25 +39,31 @@
             <div class="roombooking-group">
                <label for="fullName">Full Name</label>
                <input type="text" required />
+               <span class="field-error" id="fullName-error"></span>
 
                <label for="studentID">Student ID</label>
                <input type="text" inputmode="numeric" pattern="\d{7}" maxlength="7" required />
+               <span class="field-error" id="studentID-error"></span>
 
                <label for="email">UH Email</label>
                <input type="email" required />
+               <span class="field-error" id="email-error"></span>
 
                <label for="date">Date</label>
                <input type="date" required />
+               <span class="field-error" id="date-error"></span>
 
                <label for="timeSlot">Time Slot</label>
                <select id="timeSlot" required disabled>
                   <option value="">Select a time slot</option>
                </select>
+               <span class="field-error" id="timeSlot-error"></span>
 
                <label for="partySize">Party Size</label>
                <input id="partySize" type="number" min="1" required />
+               <span class="field-error" id="partySize-error"></span>
 
-               <input id="submit-button" type="submit" value="Submit"/>
+               <input class="submit-button" id="submit-button" type="submit" value="Submit"/>
             </div>
          </form>
       </div>

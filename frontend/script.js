@@ -143,3 +143,6 @@ collapseAll.addEventListener('click', () =>{
     });
     console.log("ALL ITEMS CLOSED");
 });
+
+
+//HANDLE ROOM BOOKING LOGIC

@@ -1,0 +1,12 @@
+{
+    "name": "CIS2336-FA26-project-JamilGuzman",
+    "version": "1.0.0",
+    "description": "Sugar Land Student Center Website",
+    "main": "backend/app.js",
+    "scripts": {
+        "start": "node backend/app.js"
+    },
+    "dependencies": {
+        "express": "^4.17.1"
+    }
+}
