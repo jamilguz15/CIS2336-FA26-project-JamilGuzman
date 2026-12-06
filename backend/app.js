@@ -1,9 +1,9 @@
 // start your backend for the project with this file
 const path = require("path");
-const express = require("express");
+const app = require("express");
 
 const app = express();
-app.use("/static", express.static(path.join(__dirname, "../frontend")));
+app.use("/static", app.static(path.join(__dirname, "../frontend")));
 
 const rooms = [
     {

@@ -12,7 +12,7 @@
    <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap"
       rel="stylesheet">
-   <script src="script.js" defer></script>
+   <script defer src="script.js"></script>
 </head>
 
 <body>
@@ -37,33 +37,46 @@
          <h1>BOOK A ROOM</h1>
          <form id="roombooking-form" class="roombooking-form">
             <div class="roombooking-group">
-               <label for="fullName">Full Name</label>
-               <input class="formField"id="fullName" type="text" required />
-               <span class="field-error" id="fullName-error"></span>
+               <div class="input-control">
+                  <label for="fullName">Full Name</label>
+                  <input class="formField" id="fullName" type="text" />
+                  <div class="field-error" id="fullName-error"></div>
+               </div>
 
-               <label for="studentID">Student ID</label>
-               <input class="formField" id="studentID" type="text" inputmode="numeric" pattern="\d{7}" maxlength="7" required />
-               <span class="field-error" id="studentID-error"></span>
+               <div class="input-control">
+                  <label for="studentID">Cougar ID</label>
+                  <input class="formField" id="studentID" type="text" inputmode="numeric" pattern="\d{7}"
+                     maxlength="7" />
+                  <div class="field-error" id="studentID-error"></div>
+               </div>
 
-               <label for="email">UH Email</label>
-               <input class="formField" id="email" type="email" required />
-               <span class="field-error" id="email-error"></span>
+               <div class="input-control">
+                  <label for="email">UH Email</label>
+                  <input class="formField" id="email" type="email" />
+                  <div class="field-error" id="email-error"></div>
+               </div>
 
-               <label for="date">Date</label>
-               <input class="formField" id="date" type="date" required />
-               <span class="field-error" id="date-error"></span>
+               <div class="input-control">
+                  <label for="date">Date</label>
+                  <input class="formField" id="date" type="date" />
+                  <div class="field-error" id="date-error"></div>
+               </div>
 
-               <label for="timeSlot">Time Slot</label>
-               <select class="formField" id="timeSlot" name="timeSlot" required disabled>
-                  <option value="">Select a time slot</option>
-               </select>
-               <span class="field-error" id="timeSlot-error"></span>
+               <div class="input-control">
+                  <label for="timeSlot">Time Slot</label>
+                  <select class="formField" id="timeSlot" name="timeSlot" disabled>
+                     <option value="">Select a time slot</option>
+                  </select>
+                  <div class="field-error" id="timeSlot-error"></div>
+               </div>
 
-               <label for="partySize">Party Size</label>
-               <input class="formField" id="partySize" type="number" min="1" required />
-               <span class="field-error" id="partySize-error"></span>
+               <div class="input-control">
+                  <label for="partySize">Party Size</label>
+                  <input class="formField" id="partySize" type="number" min="1" />
+                  <div class="field-error" id="partySize-error"></div>
+               </div>
 
-               <input class="submit-button" id="submit-button" type="submit" value="Submit"/>
+               <button class="submit-button" id="submit-button" type="submit">Submit Form</button>
             </div>
          </form>
       </div>

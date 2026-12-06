@@ -89,74 +89,145 @@ socials.forEach((social) => {
     container.appendChild(link);
 });
 
-//DYNAMICALLY CREATE QUESTIONS FOR FAQ
-const questions = [
-    {
-        question: "Is the Student Center open to the public, or only to students, faculty, and staff?",
-        answer: "Yes, everyone is welcome at the Sugar Land Student Center."
-    },
-    {
-        question: "What are the available dining options?",
-        answer: "The Sugar Land Student Center features a wide varitey of dining options such as Pizza Hut or Chickfila."
-    },
-    {
-        question: "Are there quiet study areas, and do I need to reserve them?",
-        answer: "There are options for single and group study rooms that need to be reserved in advanced. Visit the Room booking page for more information."
-    },
-    {
-        question: "Is there a game room, recreation area, or wellness space?",
-        answer: "We plan on having the game room ready for all students by Fall 2028."
-    },
-    {
-        question: "Who do I contact in an emergency or to report a concern?",
-        answer: "In the case of an emergency or to report a concern, Contact 713-123-4567 or send an email to name@example.com"
-    },
-    {
-        question: "Who do I contact with questions about the Student Center?",
-        answer: "You can visit our front desk where our lovely staff can help with all of your needs, or send us an email at slss@example.com"
-    }
+if (document.getElementById("questions")) {
+    //DYNAMICALLY CREATE QUESTIONS FOR FAQ
+    const questions = [
+        {
+            question: "Is the Student Center open to the public, or only to students, faculty, and staff?",
+            answer: "Yes, everyone is welcome at the Sugar Land Student Center."
+        },
+        {
+            question: "What are the available dining options?",
+            answer: "The Sugar Land Student Center features a wide varitey of dining options such as Pizza Hut or Chickfila."
+        },
+        {
+            question: "Are there quiet study areas, and do I need to reserve them?",
+            answer: "There are options for single and group study rooms that need to be reserved in advanced. Visit the Room booking page for more information."
+        },
+        {
+            question: "Is there a game room, recreation area, or wellness space?",
+            answer: "We plan on having the game room ready for all students by Fall 2028."
+        },
+        {
+            question: "Who do I contact in an emergency or to report a concern?",
+            answer: "In the case of an emergency or to report a concern, Contact 713-123-4567 or send an email to name@example.com"
+        },
+        {
+            question: "Who do I contact with questions about the Student Center?",
+            answer: "You can visit our front desk where our lovely staff can help with all of your needs, or send us an email at slss@example.com"
+        }
 
-];
+    ];
 
-const question_container = document.getElementById("questions")
-questions.forEach((item) => {
-    const q = document.createElement("details");
-    q.innerHTML = `<summary>${item.question}</summary><p>${item.answer}`
-    question_container.appendChild(q);
-});
-
-//EXPAND AND COLLAPSE BUTTON FUNCTIONALITY
-const expandAll = document.getElementById("expand-all");
-const collapseAll = document.getElementById("collapse-all");
-const allQuestions = document.querySelectorAll(".questions details");
-
-expandAll.addEventListener('click', () => {
-    allQuestions.forEach((item) => {
-        item.open = true;
+    const question_container = document.getElementById("questions")
+    questions.forEach((item) => {
+        const q = document.createElement("details");
+        q.innerHTML = `<summary>${item.question}</summary><p>${item.answer}`
+        question_container.appendChild(q);
     });
-    console.log("ALL ITEMS OPENED");
-});
 
-collapseAll.addEventListener('click', () => {
-    allQuestions.forEach((item) => {
-        item.open = false;
+    //EXPAND AND COLLAPSE BUTTON FUNCTIONALITY
+    const expandAll = document.getElementById("expand-all");
+    const collapseAll = document.getElementById("collapse-all");
+    const allQuestions = document.querySelectorAll(".questions details");
+
+    expandAll.addEventListener('click', () => {
+        allQuestions.forEach((item) => {
+            item.open = true;
+        });
+        console.log("ALL ITEMS OPENED");
     });
-    console.log("ALL ITEMS CLOSED");
-});
 
+    collapseAll.addEventListener('click', () => {
+        allQuestions.forEach((item) => {
+            item.open = false;
+        });
+        console.log("ALL ITEMS CLOSED");
+    });
+}
 
 //HANDLE ROOM BOOKING LOGIC
+const form = document.getElementById("roombooking-form");
+const fullName = document.getElementById("fullName");
+const studentID = document.getElementById("studentID");
 const email = document.getElementById("email");
+const date = document.getElementById("date");
+const timeSlot = document.getElementById("timeSlot");
+const partySize = document.getElementById("partySize");
 
-email.addEventListener("input", (event) => {
-    if (email.validity.typeMismatch) {
-        email.setCustomValidity("Please enter a valid UH email address");
-    } else {
-        email.setCustomValidity("");
-    }
-});
-
-const form = document.querySelector("form");
-form.addEventListener("submit", (e) => {
+form.addEventListener('submit', e => {
     e.preventDefault();
+
+    validateInputs();
+    console.log("TEST BUTTON PRESSED")
 });
+
+const setError = (element, message) => {
+    const inputControl = element.parentElement;
+    const errorDisplay = inputControl.querySelector('.field-error');
+
+    errorDisplay.innerText = message;
+    inputControl.classList.add('field-error');
+    inputControl.classList.remove('success')
+}
+
+const setSuccess = element => {
+    const inputControl = element.parentElement;
+    const errorDisplay = inputControl.querySelector('.field-error');
+
+    errorDisplay.innerText = '';
+    inputControl.classList.add('success');
+    inputControl.classList.remove('field-error');
+};
+
+const isValidEmail = email => {
+    const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(String(email).toLowerCase());
+}
+
+const validateInputs = () => {
+    const nameValue = fullName.value.trim();
+    const cougarIDValue = studentID.value.trim();
+    const emailValue = email.value.trim();
+    const dateValue = date.value.trim();
+    const timeSlotValue = timeSlot.value.trim();
+    const partySizeValue = partySize.value.trim();
+
+    if(nameValue === '') {
+        setError(fullName, 'Full Name is required');
+    } else {
+        setSuccess(fullName);
+    }
+
+    if (cougarIDValue === '') {
+        setError(studentID, 'Cougar ID is required');
+    } else {
+        setSuccess(studentID);
+    } 
+
+    if(emailValue === '') {
+        setError(email, 'Email is required');
+    } else if (!isValidEmail(emailValue)) {
+        setError(email, 'Provide a valid email address');
+    } else {
+        setSuccess(email);
+    }
+
+    if (dateValue === '') {
+        setError(date, 'Date is required');
+    } else {
+        setSuccess(date);
+    }
+
+    if (timeSlotValue === '') {
+        setError(timeSlot, 'Time Slot is required');
+    } else {
+        setSuccess(timeSlot);
+    }
+
+    if (partySizeValue === '') {
+        setError(partySize, 'Party Size is required');
+    } else {
+        setSuccess(partySize);
+    }
+};

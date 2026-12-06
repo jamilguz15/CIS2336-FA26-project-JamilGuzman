@@ -214,9 +214,21 @@ details:hover {
 }
 
 summary {
+    list-style: none;
     font-family: "Source Sans 3", sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     font-size: 2em;
+}
+
+summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.2em;
+  font-weight: bold;
+}
+
+details[open] summary::before {
+  content: "−";
 }
 
 .faq-button {
@@ -227,6 +239,12 @@ summary {
     font-family: "Source Sans 3", sans-serif;
     font-weight: 300;
     font-size: 2em;
+}
+
+.questions p {
+    font-size: 1.5em;
+    font-weight: 200;
+    padding-left: 2em;
 }
 
 #expand-all {
@@ -299,7 +317,7 @@ summary {
 .roombooking-form {
     display: flex;
     flex-direction: column;
-    max-width: 600px;
+    max-width: 700px;
 }
 
 .roombooking-group {
@@ -308,6 +326,9 @@ summary {
     font-family: "Source Sans 3", sans-serif;
     font-size: 2em;
     font-weight: 400;
+    background-color: whitesmoke;
+    padding: 1em;
+    border-radius: 12px;
     gap: 16px;
     margin-top: 1.5em;
 }
@@ -328,8 +349,55 @@ summary {
     background-color: #ffbdbd;
 }
 
+.input-control {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-control.field-error input {
+    background-color: #ffe4e4;
+    border-color: #C8102E;
+    border-width: 4px;
+}
+
+#fullName-error {
+    font-size: 0.8em;
+    color: #C8102E;
+    margin-top: 4px;
+}
+
+#studentID-error {
+    font-size: 0.8em;
+    color: #C8102E;
+    margin-top: 4px;
+}
+
+#email-error {
+    font-size: 0.8em;
+    color: #C8102E;
+    margin-top: 4px;
+}
+
+#date-error {
+    font-size: 0.8em;
+    color: #C8102E;
+    margin-top: 4px;
+}
+
+#timeSlot-error {
+    font-size: 0.8em;
+    color: #C8102E;
+    margin-top: 4px;
+}
+
+#partySize-error {
+    font-size: 0.8em;
+    color: #C8102E;
+    margin-top: 4px;
+}
+
 .submit-button {
-    width: 200px;
+    width: 635px;
     padding: 20px;
     border-width: 0;
     border-radius: 12px;
@@ -337,10 +405,16 @@ summary {
     color: white;
     font-family: "Source Sans 3", sans-serif;
     font-weight: 300;
-    font-size: 2em;
+    font-size: 1em;
     transition: background-color 0.2s ease;
 }
 
 .submit-button:hover {
-    background-color: #640817;
+    background-color: #890a1f;
+}
+
+#ai-result-image {
+    width: 50%;
+    height: auto;
+    margin: 1em 0;
 }
