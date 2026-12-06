@@ -413,7 +413,7 @@ details[open] summary::before {
     background-color: #890a1f;
 }
 
-#ai-result-image {
+.ai-result-image {
     width: 50%;
     height: auto;
     margin: 1em 0;

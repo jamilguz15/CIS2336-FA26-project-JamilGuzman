@@ -1,7 +1,3 @@
-//ENSURE JAVASCRIPT IS WORKING - MIGHT REMOVE LATER
-console.log("HELLO WORLD.");
-
-
 //DYNAMICALLY CREATE NAVIGATION LINKS
 const pages = [
     {
@@ -58,20 +54,20 @@ const socials = [
     },
     {
         name: "Bluesky",
-        url: "https://www.threads.com/@universityofhouston",
+        url: "https://bsky.app/profile/uh.edu",
         color: "#C8102E",
         svgPath: "M12 17.793a8 8 0 0 1-.831 1.283c-.69.859-1.628 1.524-2.769 1.524c-.58 0-1.136-.218-1.626-.516c-.543-.33-1.027-.757-1.478-1.203c-1.047-1.038-1.528-2.315-.684-3.65c.234-.368.537-.689.858-.981c-1.467-.367-2.504-1.33-2.929-2.795q-.155-.525-.358-2.787Q2 6.631 2 6.07c0-.73.155-1.495.655-2.053c.45-.502 1.087-.725 1.751-.716c.571.009 1.131.173 1.653.398c.504.221.983.496 1.428.821c1.229.892 2.277 2.04 3.218 3.224q.686.858 1.29 1.777l.005.007q.606-.922 1.295-1.784c.941-1.184 1.989-2.332 3.218-3.224q.669-.489 1.428-.821c.522-.225 1.082-.389 1.653-.398c.664-.009 1.301.214 1.751.716c.5.558.655 1.323.655 2.053q0 .544-.187 2.599q-.204 2.251-.352 2.779c-.426 1.469-1.459 2.434-2.931 2.802c.321.292.624.613.858.981c.844 1.336.363 2.612-.685 3.65c-.451.446-.934.873-1.477 1.203c-.49.298-1.046.516-1.626.516c-1.141 0-2.079-.665-2.769-1.524A8 8 0 0 1 12 17.793"
     },
     {
         name: "Twitter",
-        url: "https://www.threads.com/@universityofhouston",
+        url: "https://x.com/UHouston?lang=en",
         color: "#C8102E",
         svgPath: "m17.687 3.063l-4.996 5.711l-4.32-5.711H2.112l7.477 9.776l-7.086 8.099h3.034l5.469-6.25l4.78 6.25h6.102l-7.794-10.304l6.625-7.571zm-1.064 16.06L5.654 4.782h1.803l10.846 14.34z"
     },
     {
         name: "YouTube",
         url: "https://www.youtube.com/@UniversityOfHouston",
-        color: "C8102E",
+        color: "#C8102E",
         svgPath: "m10 15l5.19-3L10 9zm11.56-7.83c.13.47.22 1.1.28 1.9c.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83c-.25.9-.83 1.48-1.73 1.73c-.47.13-1.33.22-2.65.28c-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44c-.9-.25-1.48-.83-1.73-1.73c-.13-.47-.22-1.1-.28-1.9c-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83c.25-.9.83-1.48 1.73-1.73c.47-.13 1.33-.22 2.65-.28c1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44c.9.25 1.48.83 1.73 1.73"
     }
 ];
@@ -89,6 +85,7 @@ socials.forEach((social) => {
     container.appendChild(link);
 });
 
+//ONLY RUNS WHEN QUESTIONS EXIST
 if (document.getElementById("questions")) {
     //DYNAMICALLY CREATE QUESTIONS FOR FAQ
     const questions = [
@@ -122,7 +119,7 @@ if (document.getElementById("questions")) {
     const question_container = document.getElementById("questions")
     questions.forEach((item) => {
         const q = document.createElement("details");
-        q.innerHTML = `<summary>${item.question}</summary><p>${item.answer}`
+        q.innerHTML = `<summary>${item.question}</summary><p>${item.answer}</p>`
         question_container.appendChild(q);
     });
 
@@ -148,86 +145,90 @@ if (document.getElementById("questions")) {
 
 //HANDLE ROOM BOOKING LOGIC
 const form = document.getElementById("roombooking-form");
-const fullName = document.getElementById("fullName");
-const studentID = document.getElementById("studentID");
-const email = document.getElementById("email");
-const date = document.getElementById("date");
-const timeSlot = document.getElementById("timeSlot");
-const partySize = document.getElementById("partySize");
 
-form.addEventListener('submit', e => {
-    e.preventDefault();
+//ONLY RUNS WHEN FORM EXISTS
+if (form) {
+    const fullName = document.getElementById("fullName");
+    const studentID = document.getElementById("studentID");
+    const email = document.getElementById("email");
+    const date = document.getElementById("date");
+    const timeSlot = document.getElementById("timeSlot");
+    const partySize = document.getElementById("partySize");
 
-    validateInputs();
-    console.log("TEST BUTTON PRESSED")
-});
+    form.addEventListener('submit', e => {
+        e.preventDefault();
 
-const setError = (element, message) => {
-    const inputControl = element.parentElement;
-    const errorDisplay = inputControl.querySelector('.field-error');
+        validateInputs();
+        console.log("TEST BUTTON PRESSED")
+    });
 
-    errorDisplay.innerText = message;
-    inputControl.classList.add('field-error');
-    inputControl.classList.remove('success')
+    const setError = (element, message) => {
+        const inputControl = element.parentElement;
+        const errorDisplay = inputControl.querySelector('.field-error');
+
+        errorDisplay.innerText = message;
+        inputControl.classList.add('field-error');
+        inputControl.classList.remove('success')
+    }
+
+    const setSuccess = element => {
+        const inputControl = element.parentElement;
+        const errorDisplay = inputControl.querySelector('.field-error');
+
+        errorDisplay.innerText = '';
+        inputControl.classList.add('success');
+        inputControl.classList.remove('field-error');
+    };
+
+    const isValidEmail = email => {
+        const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(String(email).toLowerCase());
+    }
+
+    const validateInputs = () => {
+        const nameValue = fullName.value.trim();
+        const cougarIDValue = studentID.value.trim();
+        const emailValue = email.value.trim();
+        const dateValue = date.value.trim();
+        const timeSlotValue = timeSlot.value.trim();
+        const partySizeValue = partySize.value.trim();
+
+        if (nameValue === '') {
+            setError(fullName, 'Full Name is required');
+        } else {
+            setSuccess(fullName);
+        }
+
+        if (cougarIDValue === '') {
+            setError(studentID, 'Cougar ID is required');
+        } else {
+            setSuccess(studentID);
+        }
+
+        if (emailValue === '') {
+            setError(email, 'Email is required');
+        } else if (!isValidEmail(emailValue)) {
+            setError(email, 'Provide a valid email address');
+        } else {
+            setSuccess(email);
+        }
+
+        if (dateValue === '') {
+            setError(date, 'Date is required');
+        } else {
+            setSuccess(date);
+        }
+
+        if (timeSlotValue === '') {
+            setError(timeSlot, 'Time Slot is required');
+        } else {
+            setSuccess(timeSlot);
+        }
+
+        if (partySizeValue === '') {
+            setError(partySize, 'Party Size is required');
+        } else {
+            setSuccess(partySize);
+        }
+    };
 }
-
-const setSuccess = element => {
-    const inputControl = element.parentElement;
-    const errorDisplay = inputControl.querySelector('.field-error');
-
-    errorDisplay.innerText = '';
-    inputControl.classList.add('success');
-    inputControl.classList.remove('field-error');
-};
-
-const isValidEmail = email => {
-    const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-    return re.test(String(email).toLowerCase());
-}
-
-const validateInputs = () => {
-    const nameValue = fullName.value.trim();
-    const cougarIDValue = studentID.value.trim();
-    const emailValue = email.value.trim();
-    const dateValue = date.value.trim();
-    const timeSlotValue = timeSlot.value.trim();
-    const partySizeValue = partySize.value.trim();
-
-    if(nameValue === '') {
-        setError(fullName, 'Full Name is required');
-    } else {
-        setSuccess(fullName);
-    }
-
-    if (cougarIDValue === '') {
-        setError(studentID, 'Cougar ID is required');
-    } else {
-        setSuccess(studentID);
-    } 
-
-    if(emailValue === '') {
-        setError(email, 'Email is required');
-    } else if (!isValidEmail(emailValue)) {
-        setError(email, 'Provide a valid email address');
-    } else {
-        setSuccess(email);
-    }
-
-    if (dateValue === '') {
-        setError(date, 'Date is required');
-    } else {
-        setSuccess(date);
-    }
-
-    if (timeSlotValue === '') {
-        setError(timeSlot, 'Time Slot is required');
-    } else {
-        setSuccess(timeSlot);
-    }
-
-    if (partySizeValue === '') {
-        setError(partySize, 'Party Size is required');
-    } else {
-        setSuccess(partySize);
-    }
-};
