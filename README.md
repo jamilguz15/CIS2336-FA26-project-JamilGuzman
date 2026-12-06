@@ -1,4 +1,5 @@
 # UH Sugar Land Student Center Web App
+A demo of what the website for a potential student center for the UH Sugar Land campus may look like.
 
 ## Project structure
 
@@ -28,4 +29,11 @@ node backend/app.js
 
 ```
 Open http://localhost:8080  in a browser and test the interactive web app.
+
+## Features
+
+1. The home pages features some highlights of the student center.
+2. The FAQ page answers the most important questions a visitor coming into the student center may want to know
+3. The Booking page features a simple form for booking a study room
+4. The Reference page provides the prompts, results and explanations.
 
